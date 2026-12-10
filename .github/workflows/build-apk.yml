@@ -24,29 +24,34 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Ensure debug.keystore exists
+      - name: Prepare release signing keystore
         run: |
-          if [ ! -f debug.keystore ]; then
-            if [ -f debug.keystore.base64 ]; then
-              base64 -d debug.keystore.base64 > debug.keystore
-            else
-              keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-            fi
+          if [ ! -f my-upload-key.jks ]; then
+            keytool -genkeypair -v -keystore my-upload-key.jks \
+              -storepass "darspack-release-key" \
+              -alias upload \
+              -keypass "darspack-release-key" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=DarsPack Android,O=DarsPack,C=IR"
           fi
 
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug
+      - name: Build Release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          STORE_PASSWORD: darspack-release-key
+          KEY_PASSWORD: darspack-release-key
+        run: ./gradlew :app:assembleRelease
 
       - name: Prepare APK filename
-        run: cp app/build/outputs/apk/debug/app-debug.apk DarsPack-Android.apk
+        run: cp app/build/outputs/apk/release/app-release.apk DarsPack-Android.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DarsPack-debug-apk
+          name: DarsPack-release-apk
           path: DarsPack-Android.apk
           if-no-files-found: error
 
@@ -55,6 +60,6 @@ jobs:
         with:
           tag_name: v1.0-latest
           name: DarsPack Android (درسپک)
-          body: "نسخه اندرویدی درسپک - برای نصب مستقیم فایل DarsPack-Android.apk را دانلود کنید."
+          body: "نسخه Release اندرویدی درسپک - برای نصب فایل DarsPack-Android.apk را دانلود کنید."
           files: DarsPack-Android.apk
           make_latest: true
