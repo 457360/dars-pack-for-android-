@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">درسپک</string>
+    <string name="app_subtitle">مدیریت هوشمند کتابخانه درسی</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_library">کتابخانه</string>
+    <string name="nav_courses">درس‌ها</string>
+    <string name="nav_search">جست‌وجو</string>
+    <string name="nav_recent">اخیر</string>
+    <string name="nav_trash">سطل زباله</string>
+    <string name="nav_stats">آمار</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="action_add_files">افزودن فایل</string>
+    <string name="action_add_images">افزودن تصویر</string>
+    <string name="action_backup_zip">پشتیبان‌گیری ZIP</string>
+    <string name="action_restore_zip">بازیابی از ZIP</string>
+    <string name="license_notice">منتشر شده تحت مجوز GPL-3.0-or-later • برگرفته از پروژه متن‌باز DarsPack</string>
+</resources>

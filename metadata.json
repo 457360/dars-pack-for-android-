@@ -1,0 +1,6 @@
+{
+  "name": "درسپک",
+  "description": "مدیریت آفلاین کتابخانه درسی، جزوه‌ها و فایل‌های آموزشی با جست‌وجوی فارسی و پشتیبان‌گیری ZIP",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
